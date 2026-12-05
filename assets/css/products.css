@@ -1,0 +1,125 @@
+/* ================= TIÊU ĐỀ SECTION DÙNG CHUNG ================= */
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: #777777;
+  margin-bottom: 4px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #222222;
+  letter-spacing: 0.5px;
+}
+
+/* ================= THẺ SẢN PHẨM (PRODUCT CARD) ================= */
+.product-card {
+  padding: 12px;
+  border: 1px solid transparent; /* Viền ẩn mặc định để khi hover không bị giật layout */
+  background-color: #ffffff;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Khi chạm/di chuột vào thẻ sản phẩm: hiện đường viền khung */
+.product-card:hover {
+  border-color: #e5e5e5;
+}
+
+/* Khung chứa ảnh sản phẩm */
+.product-thumb {
+  aspect-ratio: 1 / 1.12;
+  overflow: hidden;
+  background-color: #f9f9f9;
+}
+
+.product-thumb img {
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+/* Ảnh thứ 2 nằm đè lên ảnh 1 và ẩn đi mặc định */
+.product-thumb .img-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Khi di chuột vào khung ảnh hoặc thẻ sản phẩm: đổi sang ảnh thứ 2 */
+.product-card:hover .product-thumb .img-hover {
+  opacity: 1;
+}
+
+/* Nhãn "New" góc trên trái */
+.badge-new {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #969696;
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  line-height: 1.3;
+  z-index: 2;
+}
+
+/* Phần thông tin chữ bên dưới ảnh */
+.product-category {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: #999999;
+  margin-bottom: 2px;
+}
+
+.product-title {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.product-title a {
+  color: #222222;
+  text-decoration: none;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+/* Khi chạm vào khung ảnh/thẻ: tên sản phẩm mờ đi nhẹ */
+.product-card:hover .product-title a {
+  opacity: 0.6;
+}
+
+.product-price {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-coral);
+  white-space: nowrap;
+}
+
+/* Ô chọn màu nhỏ dưới tên sản phẩm */
+.swatch-item {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #dddddd;
+  cursor: pointer;
+}
+
+/* Đoạn mô tả ngắn bên dưới */
+.product-desc {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #888888;
+  transition: color var(--transition-fast);
+}
+
+/* Khi chạm vào khung ảnh/thẻ: nội dung bên dưới chuyển sang màu xanh nhẹ */
+.product-card:hover .product-desc {
+  color: #5b9bd5;
+}

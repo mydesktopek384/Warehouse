@@ -1,0 +1,171 @@
+/* ==========================================================
+   FOOTER: THÔNG TIN LIÊN HỆ, LIÊN KẾT VÀ NÚT LÊN ĐẦU TRANG
+   ========================================================== */
+
+.site-footer {
+  border-top: 1px solid #eeeeee;
+  background-color: #f9f9f9;
+  overflow: hidden;
+}
+
+/* Ảnh nền phố xá trắng đen phủ mờ nhạt */
+.footer-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center bottom;
+  filter: grayscale(100%);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Tiêu đề mỗi cột kèm vạch gạch ngang đen ngắn bên dưới */
+.footer-heading {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #222222;
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  height: 1.5px;
+  background-color: #222222;
+}
+
+.footer-links li {
+  padding: 4px 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: #444444;
+  text-decoration: none;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.footer-links a i {
+  font-size: 9px;
+  color: #555555;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-coral);
+  transform: translateX(3px);
+}
+
+.footer-links a:hover i {
+  color: var(--color-coral);
+}
+
+/* Cột 4: Contact us */
+.footer-contact {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: #444444;
+}
+
+.company-name {
+  font-weight: 700;
+  color: #222222;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.contact-list li:last-child {
+  border-bottom: none;
+}
+
+.contact-list i {
+  width: 14px;
+  text-align: center;
+  color: #222222;
+  font-size: 12px;
+}
+
+.contact-list a {
+  color: #444444;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.contact-list a:hover {
+  opacity: 0.55;
+}
+
+.contact-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #555555;
+  margin-top: 8px;
+}
+
+/* Dải đáy trang chứa chữ Prestashop bên trái */
+.footer-bottom {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.copyright-text {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: #222222;
+}
+
+/* Nút Trở về đầu trang góc phải dưới: Mặc định đỏ san hô, di chuột vào chuyển sang đen */
+.scroll-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  outline: none;
+  background-color: var(--color-coral);
+  color: #ffffff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: background-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+  z-index: 1040;
+}
+
+.scroll-top-btn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.scroll-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+  background-color: #111111;
+  color: #ffffff;
+}

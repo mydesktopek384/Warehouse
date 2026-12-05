@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse for Prestashop 1.7</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Vendor CSS (Offline) -->
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/header-hero.css" />
+  <link rel="stylesheet" href="assets/css/products.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+
+    <!-- Tầng 1: Top Utility Bar -->
+    <div class="top-bar border-bottom">
+      <div class="container d-flex justify-content-between align-items-center h-100">
+        <!-- Mạng xã hội bên trái -->
+        <ul class="social-list list-unstyled d-flex align-items-center gap-3 mb-0">
+          <li><a href="#" class="social-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+          <li><a href="#" class="social-tw" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+          <li><a href="#" class="social-ig" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+          <li><a href="#" class="social-pi" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a></li>
+          <li><a href="#" class="social-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+          <li><a href="#" class="social-vi" aria-label="Vimeo"><i class="fa-brands fa-vimeo-v"></i></a></li>
+        </ul>
+
+        <!-- Ngôn ngữ & Tiền tệ (Dùng Bootstrap Dropdown) -->
+        <div class="d-flex align-items-center gap-3">
+          <!-- Dropdown Ngôn ngữ -->
+          <div class="dropdown" id="langDropdown">
+            <button class="btn btn-sm p-0 border-0 shadow-none top-dropdown-btn d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="https://flagcdn.com/w20/us.png" alt="English" id="currentLangFlag" class="flag-icon" />
+              <span id="currentLangText">English</span>
+              <i class="fa-solid fa-chevron-down arrow-icon ms-1"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-0 shadow-sm py-1">
+              <li><a class="dropdown-item active d-flex align-items-center gap-2" href="#" data-lang="English" data-flag="https://flagcdn.com/w20/us.png"><img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="" /> English</a></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-lang="Français" data-flag="https://flagcdn.com/w20/fr.png"><img src="https://flagcdn.com/w20/fr.png" class="flag-icon" alt="" /> Français</a></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-lang="Deutsch" data-flag="https://flagcdn.com/w20/de.png"><img src="https://flagcdn.com/w20/de.png" class="flag-icon" alt="" /> Deutsch</a></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-lang="Tiếng Việt" data-flag="https://flagcdn.com/w20/vn.png"><img src="https://flagcdn.com/w20/vn.png" class="flag-icon" alt="" /> Tiếng Việt</a></li>
+            </ul>
+          </div>
+
+          <!-- Dropdown Tiền tệ -->
+          <div class="dropdown" id="currencyDropdown">
+            <button class="btn btn-sm p-0 border-0 shadow-none top-dropdown-btn d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span id="currentCurrencyText">USD $</span>
+              <i class="fa-solid fa-chevron-down arrow-icon ms-1"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-0 shadow-sm py-1">
+              <li><a class="dropdown-item active" href="#" data-currency="USD $">USD $</a></li>
+              <li><a class="dropdown-item" href="#" data-currency="EUR €">EUR €</a></li>
+              <li><a class="dropdown-item" href="#" data-currency="GBP £">GBP £</a></li>
+              <li><a class="dropdown-item" href="#" data-currency="VND ₫">VND ₫</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tầng 2: Main Header (Dùng Bootstrap Grid 3 cột) -->
+    <div class="main-header">
+      <div class="container">
+        <div class="row align-items-center gy-3">
+          <!-- Ô tìm kiếm bên trái -->
+          <div class="col-12 col-lg-4 text-center text-lg-start">
+            <form class="search-form d-inline-flex align-items-center pb-1" onsubmit="event.preventDefault();">
+              <input type="text" class="border-0 bg-transparent shadow-none" placeholder="Search our catalog" aria-label="Search our catalog" />
+              <button type="submit" class="btn p-0 border-0" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+          </div>
+
+          <!-- Logo ở giữa -->
+          <div class="col-12 col-lg-4 text-center">
+            <a href="#" class="d-inline-flex flex-column align-items-center text-decoration-none">
+              <span class="logo-title">WAREHOUSE</span>
+              <span class="logo-subtitle">UNLIMITED HTML5 PRESTASHOP TEMPLATE</span>
+            </a>
+          </div>
+
+          <!-- Cụm chức năng bên phải -->
+          <div class="col-12 col-lg-4 d-flex justify-content-center justify-content-lg-end align-items-center gap-4">
+            <a href="#" class="action-item d-flex flex-column align-items-center gap-1 text-decoration-none">
+              <i class="fa-solid fa-user"></i>
+              <span>Sign in</span>
+            </a>
+            <a href="#" class="action-item d-flex flex-column align-items-center gap-1 text-decoration-none">
+              <i class="fa-regular fa-heart"></i>
+              <span>Wishlist (<em id="wishlistCount" class="fst-normal">0</em>)</span>
+            </a>
+            <div class="cart-wrapper position-relative">
+              <a href="#" class="action-item d-flex flex-column align-items-center gap-1 text-decoration-none">
+                <i class="fa-solid fa-bag-shopping cart-icon"></i>
+                <span>Cart</span>
+              </a>
+              <div class="cart-dropdown bg-white border shadow-sm p-3 text-center">
+                <p class="mb-0 text-muted">There are no more items in your cart</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TẦNG 3: NAVIGATION MENU ================= -->
+    <nav class="main-nav bg-white position-relative" id="mainNav">
+      <div class="container">
+        <ul class="nav-list list-unstyled d-flex flex-wrap justify-content-center align-items-center mb-0">
+
+          <!-- ==========================================================
+               1. MENU: CATEGORIES (Mega Menu 4 cột + Submenu cấp 2)
+               ========================================================== -->
+          <li class="nav-item has-mega">
+            <a href="#" class="nav-link-item text-decoration-none">CATEGORIES</a>
+            <div class="mega-menu bg-white border-top shadow-sm">
+              <div class="container">
+                <div class="row g-4">
+                  <!-- Cột 1 -->
+                  <div class="col-12 col-md-6 col-lg-3 mega-col">
+                    <h6 class="mega-title">WOMEN</h6>
+                    <div class="mega-banner">
+                      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Women" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Tops <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-Shirts</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tank Tops</a></li>
+                        </ul>
+                      </li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+                  <!-- Cột 2, 3, 4 (Nhân bản tương tự cột 1) -->
+                  <div class="col-12 col-md-6 col-lg-3 mega-col">
+                    <h6 class="mega-title">WOMEN</h6>
+                    <div class="mega-banner">
+                      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Women" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Tops <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-Shirts</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tank Tops</a></li>
+                        </ul>
+                      </li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-md-6 col-lg-3 mega-col">
+                    <h6 class="mega-title">WOMEN</h6>
+                    <div class="mega-banner">
+                      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Women" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Tops <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-Shirts</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tank Tops</a></li>
+                        </ul>
+                      </li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-md-6 col-lg-3 mega-col">
+                    <h6 class="mega-title">WOMEN</h6>
+                    <div class="mega-banner">
+                      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Women" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Tops <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-Shirts</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tank Tops</a></li>
+                        </ul>
+                      </li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               2. MENU: SPORT (2 Banner trên + 2 cột TOPS + Custom HTML & Brands)
+               ========================================================== -->
+          <li class="nav-item has-mega">
+            <a href="#" class="nav-link-item text-decoration-none">SPORT</a>
+            <div class="mega-menu bg-white border-top shadow-sm">
+              <div class="container">
+                <!-- Hàng 1: 2 Banner kích thước 596x70 và 847x70 -->
+                <div class="row g-3 mb-4">
+                  <div class="col-12 col-lg-5">
+                    <div class="banner-box" style="height: 70px;">596 &times; 70</div>
+                  </div>
+                  <div class="col-12 col-lg-7">
+                    <div class="banner-box" style="height: 70px;">847 &times; 70</div>
+                  </div>
+                </div>
+
+                <!-- Hàng 2: 2 cột TOPS bên trái + Custom HTML & Brands bên phải -->
+                <div class="row g-4">
+                  <!-- Cột 1: TOPS -->
+                  <div class="col-12 col-md-4 col-lg-2 mega-col">
+                    <h6 class="mega-title">TOPS</h6>
+                    <div class="mega-banner mb-4">
+                      <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80" alt="Shoes" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-3">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-0 mt-3">TOPS</h6>
+                  </div>
+
+                  <!-- Cột 2: TOPS -->
+                  <div class="col-12 col-md-4 col-lg-2 mega-col">
+                    <h6 class="mega-title">TOPS</h6>
+                    <div class="mega-banner mb-4">
+                      <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80" alt="Shoes" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-3">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-0 mt-3">TOPS</h6>
+                  </div>
+
+                  <!-- Cột 3: CUSTOM HTML + BRANDS -->
+                  <div class="col-12 col-md-4 col-lg-5 ps-lg-4">
+                    <div class="mb-4">
+                      <h6 class="mega-title mb-2 d-flex align-items-center gap-2">
+                        CUSTOM HTML <span class="badge-tag badge-grey">Great</span>
+                      </h6>
+                      <p class="text-muted small mb-0" style="font-family: var(--font-serif); line-height: 1.6;">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce imperdiet a ante <strong class="text-dark">sed lobortis</strong>. Pellentesque tristique pellentesque tincidunt.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h6 class="mega-title mb-3 d-flex align-items-center gap-2">
+                        BRANDS <span class="badge-tag badge-blue">Top</span>
+                      </h6>
+                      <div class="d-flex align-items-center gap-4">
+                        <div class="brand-logo-box"><strong>nc.</strong><small>NORCOLD</small></div>
+                        <div class="brand-logo-box dark-box">go<br/>gold<br/>golden</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               3. MENU: SHOP (Lần 1 - 4 ảnh 283x140 + Danh mục + Top Brands + Dải link + Banner 1130x70)
+               ========================================================== -->
+          <li class="nav-item has-mega">
+            <a href="#" class="nav-link-item text-decoration-none">SHOP</a>
+            <div class="mega-menu bg-white border-top shadow-sm">
+              <div class="container">
+                <div class="row g-4">
+                  <!-- Cột trái: Lưới 4 ảnh 283x140 -->
+                  <div class="col-12 col-lg-5">
+                    <div class="row g-3">
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                    </div>
+                  </div>
+
+                  <!-- Cột giữa 1: TOPS & WOMEN -->
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">TOPS</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">WOMEN</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Tops <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-Shirts</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tank Tops</a></li>
+                        </ul>
+                      </li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Cột giữa 2: DRESSES -->
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Cột phải: TOP BRANDS -->
+                  <div class="col-12 col-lg-3">
+                    <h6 class="mega-title mb-3">TOP BRANDS</h6>
+                    <div class="row g-3 text-center align-items-center">
+                      <div class="col-6 py-3"><span class="brand-text-logo"><strong>a</strong>vant<br/>garde</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo small">MIGHTY<br/>FURNITURES</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo small fw-bold">CLIMB THE<br/>MOUNTAIN</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo border px-2 py-1 small">OSTRICH<br/>CAFE</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dải link ngang phía dưới -->
+                <div class="mega-bottom-links my-3 px-3 py-2">
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Delivery</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Legal Notice</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> All manufacturers</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Sonda</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Bower</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> 321</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a>
+                </div>
+
+                <!-- Banner ngang 1130x70 -->
+                <div class="banner-box" style="height: 70px;">1130 &times; 70</div>
+              </div>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               4. MENU: TABBED (Tab dọc Office / Various + Sản phẩm + Ảnh nền)
+               ========================================================== -->
+          <li class="nav-item has-mega">
+            <a href="#" class="nav-link-item text-decoration-none">TABBED</a>
+            <div class="mega-menu mega-tabbed bg-white border-top shadow-sm p-0">
+              <div class="container">
+                <div class="row g-0">
+                  <!-- Cột trái: Danh sách Tab dọc -->
+                  <div class="col-12 col-lg-2 tabbed-sidebar border-end">
+                    <ul class="list-unstyled mb-0">
+                      <li class="tab-trigger active d-flex justify-content-between align-items-center" data-tab="tab-office">
+                        <span>Office</span> <i class="fa-solid fa-angle-right"></i>
+                      </li>
+                      <li class="tab-trigger d-flex justify-content-between align-items-center" data-tab="tab-various">
+                        <span>Various</span> <i class="fa-solid fa-angle-right"></i>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Cột phải: Nội dung từng Tab -->
+                  <div class="col-12 col-lg-10 position-relative overflow-hidden">
+                    <!-- Tab 1: Office -->
+                    <div class="tab-pane-content active p-4" id="tab-office">
+                      <div class="row g-4 position-relative" style="z-index: 2;">
+                        <!-- Cột Sản phẩm -->
+                        <div class="col-12 col-md-4">
+                          <h6 class="mega-title mb-3">PRODUCTS</h6>
+                          <div class="mini-product d-flex align-items-center gap-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=120&q=80" alt="Dress" />
+                            <div>
+                              <a href="#" class="d-block mini-prod-title">Printed Dress</a>
+                              <span class="mini-prod-price">$252.99</span>
+                            </div>
+                          </div>
+                          <div class="mini-product d-flex align-items-center gap-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=120&q=80" alt="Summer Dress" />
+                            <div>
+                              <a href="#" class="d-block mini-prod-title">Printed Summer Dress</a>
+                              <span class="mini-prod-price">$28.98 <del class="text-muted small">$30.50</del></span>
+                            </div>
+                          </div>
+                          <div class="mini-product d-flex align-items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=120&q=80" alt="Dress" />
+                            <div>
+                              <a href="#" class="d-block mini-prod-title">Printed Summer Dress</a>
+                              <span class="mini-prod-price">$391.50</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Cột Dresses -->
+                        <div class="col-12 col-md-4 mega-col">
+                          <h6 class="mega-title">DRESSES</h6>
+                          <div class="mega-banner mb-4">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Dresses" class="w-100 h-100 object-fit-cover" />
+                          </div>
+                          <ul class="mega-links list-unstyled mb-0">
+                            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                          </ul>
+                        </div>
+                      </div>
+                      <!-- Ảnh nền mờ bên phải-->
+                      <div class="tabbed-bg-image" style="background-image: url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80');"></div>
+                    </div>
+
+                    <!-- Tab 2: Various -->
+                    <div class="tab-pane-content p-4" id="tab-various">
+                      <div class="row g-4 position-relative" style="z-index: 2;">
+                        <div class="col-12 col-md-4 mega-col">
+                          <h6 class="mega-title mb-3">VARIOUS COLLECTION</h6>
+                          <ul class="mega-links list-unstyled mb-0">
+                            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Office Accessories</a></li>
+                            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Leather Bags</a></li>
+                            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Luxury Watches</a></li>
+                            <li><a href="#"><i class="fa-solid fa-angle-right"></i> Minimalist Footwear</a></li>
+                          </ul>
+                        </div>
+                        <div class="col-12 col-md-4 mega-col">
+                          <h6 class="mega-title mb-3">FEATURED</h6>
+                          <div class="mega-banner">
+                            <img src="https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?auto=format&fit=crop&w=600&q=80" alt="Various" class="w-100 h-100 object-fit-cover" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               5. MENU: SHOP 
+               ========================================================== -->
+          <li class="nav-item has-mega">
+            <a href="#" class="nav-link-item text-decoration-none">SHOP</a>
+            <div class="mega-menu bg-white border-top shadow-sm">
+              <div class="container">
+                <div class="row g-4">
+                  <div class="col-12 col-lg-5">
+                    <div class="row g-3">
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">TOPS</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">WOMEN</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-lg-3">
+                    <h6 class="mega-title mb-3">TOP BRANDS</h6>
+                    <div class="row g-3 text-center align-items-center">
+                      <div class="col-6 py-3"><span class="brand-text-logo"><strong>a</strong>vant<br/>garde</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo small">MIGHTY<br/>FURNITURES</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo small fw-bold">CLIMB THE<br/>MOUNTAIN</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo border px-2 py-1 small">OSTRICH<br/>CAFE</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mega-bottom-links my-3 px-3 py-2">
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Delivery</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Legal Notice</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> All manufacturers</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Sonda</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Bower</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> 321</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a>
+                </div>
+                <div class="banner-box" style="height: 70px;">1130 &times; 70</div>
+              </div>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               6. MENU: SHOP 
+               ========================================================== -->
+          <li class="nav-item has-mega">
+            <a href="#" class="nav-link-item text-decoration-none">SHOP</a>
+            <div class="mega-menu bg-white border-top shadow-sm">
+              <div class="container">
+                <div class="row g-4">
+                  <div class="col-12 col-lg-5">
+                    <div class="row g-3">
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 140px;">283 &times; 140</div></div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">TOPS</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">WOMEN</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-12 col-lg-3">
+                    <h6 class="mega-title mb-3">TOP BRANDS</h6>
+                    <div class="row g-3 text-center align-items-center">
+                      <div class="col-6 py-3"><span class="brand-text-logo"><strong>a</strong>vant<br/>garde</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo small">MIGHTY<br/>FURNITURES</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo small fw-bold">CLIMB THE<br/>MOUNTAIN</span></div>
+                      <div class="col-6 py-3"><span class="brand-text-logo border px-2 py-1 small">OSTRICH<br/>CAFE</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mega-bottom-links my-3 px-3 py-2">
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Delivery</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Legal Notice</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> All manufacturers</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Sonda</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Bower</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> 321</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a>
+                </div>
+                <div class="banner-box" style="height: 70px;">1130 &times; 70</div>
+              </div>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               7. MENU: FASHION (Badge "Must have" + Mega Menu 2 cột bên trái)
+               ========================================================== -->
+          <li class="nav-item has-mega">
+            <a href="#" class="nav-link-item position-relative text-decoration-none">
+              <span class="nav-badge">Must have</span>
+              FASHION
+            </a>
+            <div class="mega-menu bg-white border-top shadow-sm">                
+              <div class="container">
+                <div class="row g-4">
+                  <!-- Cột 1: DRESSES -->
+                  <div class="col-12 col-md-6 col-lg-3 mega-col">
+                    <h6 class="mega-title">DRESSES</h6>
+                    <div class="mega-banner mb-4">
+                      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Dresses" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-3">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-0 mt-3">DRESSES</h6>
+                  </div>
+
+                  <!-- Cột 2: TOPS -->
+                  <div class="col-12 col-md-6 col-lg-3 mega-col">
+                    <h6 class="mega-title">TOPS</h6>
+                    <div class="mega-banner mb-4">
+                      <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80" alt="Tops" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <ul class="mega-links list-unstyled mb-3">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-0 mt-3">WOMEN</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               8. MENU: SIMPLE (Dropdown nhỏ gọn 1 cột căn ngay dưới chữ SIMPLE)
+               ========================================================== -->
+          <li class="nav-item has-mega has-simple position-relative">
+            <a href="#" class="nav-link-item text-decoration-none">SIMPLE</a>
+            <div class="simple-dropdown bg-white border-top shadow-sm">
+              <h6 class="mega-title mb-4">TOPS</h6>
+              <div class="mega-banner mb-4" style="height: 55px;">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80" alt="Shoes" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <ul class="mega-links list-unstyled mb-0">
+                <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- ==========================================================
+               9. MENU: COLOR (Giao diện nền xanh dương + Hộp Top Brands trắng)
+               ========================================================== -->
+          <li class="nav-item has-mega nav-color-item">
+            <a href="#" class="nav-link-item text-decoration-none">COLOR</a>
+            <div class="mega-menu mega-blue-theme shadow-sm">
+              <div class="container">
+                <div class="row g-4">
+                  <!-- Cột trái: 2 ảnh nhỏ trên + 1 ảnh lớn dưới -->
+                  <div class="col-12 col-lg-5">
+                    <div class="row g-3">
+                      <div class="col-6"><div class="banner-box" style="height: 150px;">283 &times; 150</div></div>
+                      <div class="col-6"><div class="banner-box" style="height: 150px;">283 &times; 150</div></div>
+                      <div class="col-12"><div class="banner-box" style="height: 150px;">596 &times; 150</div></div>
+                    </div>
+                  </div>
+
+                  <!-- Cột giữa 1: TOPS & WOMEN (Chữ trắng) -->
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">TOPS</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">WOMEN</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a></li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Tops <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> T-Shirts</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Tank Tops</a></li>
+                        </ul>
+                      </li>
+                      <li class="has-submenu position-relative">
+                        <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses <i class="fa-solid fa-caret-right sub-arrow"></i></a>
+                        <ul class="mega-submenu list-unstyled bg-white">
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                          <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Accessories</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Cột giữa 2: DRESSES (Chữ trắng) -->
+                  <div class="col-6 col-lg-2 mega-col">
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-4">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                    <h6 class="mega-title mb-2">DRESSES</h6>
+                    <ul class="mega-links list-unstyled mb-0">
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Casual Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a></li>
+                      <li><a href="#"><i class="fa-solid fa-angle-right"></i> Evening Dresses</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Cột phải: Khung trắng TOP BRANDS -->
+                  <div class="col-12 col-lg-3">
+                    <div class="bg-white p-4 h-100">
+                      <h6 class="mega-title text-primary mb-4">TOP BRANDS</h6>
+                      <div class="row g-4 text-center align-items-center text-dark">
+                        <div class="col-6 py-2"><span class="brand-text-logo"><strong>a</strong>vant<br/>garde</span></div>
+                        <div class="col-6 py-2"><span class="brand-text-logo border px-2 py-1 small">CHIPPY'S</span></div>
+                        <div class="col-6 py-2"><span class="brand-text-logo"><strong>a</strong>vant<br/>garde</span></div>
+                        <div class="col-6 py-2"><span class="brand-text-logo border px-2 py-1 small">CHIPPY'S</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dải link xanh đậm phía dưới -->
+                <div class="mega-bottom-links blue-strip mt-4 px-3 py-2">
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Delivery</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Legal Notice</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> All manufacturers</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Sonda</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Bower</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> 321</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Tops</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> T-shirts</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Blouses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Summer Dresses</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Shoes</a>
+                  <a href="#"><i class="fa-solid fa-angle-right"></i> Hats</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+
+        <!-- Icon giỏ hàng nhỏ bên phải thanh menu -->
+        <a href="#" class="nav-sticky-cart text-decoration-none" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+      </div>
+    </nav>
+  
+
+  <!-- Lớp phủ nền tối mờ phía dưới khi mở Mega Menu -->
+ <div class="nav-backdrop" id="navBackdrop"></div>
+  </header>
+
+  <!-- ================= HERO BENTO GRID ================= -->
+  <section class="hero-grid">
+    <!-- Ô 1 (Bên trái - 50% chiều rộng, cao 2 hàng) -->
+    <div class="hero-card hero-left">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80');"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-year d-block">2017/2018</span>
+        <h1 class="hero-title-lg">BEST WINTER<br />JACKETS<br />AVAILABLE NOW</h1>
+        <p class="hero-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br />Proin eu lectus metus.</p>
+        <a href="#" class="btn-coral text-decoration-none">Check now &nbsp;&gt;</a>
+      </div>
+    </div>
+
+    <!-- Ô 2 (Cột giữa - Hàng trên) -->
+    <div class="hero-card">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="hero-overlay dark-light"></div>
+      <div class="hero-content">
+        <span class="hero-sub-italic d-block">Thist month's</span>
+        <h2 class="hero-title-md">BEST SET<br />FOR MAN</h2>
+      </div>
+    </div>
+
+    <!-- Ô 3 (Cột phải - Hàng trên) -->
+    <div class="hero-card">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="hero-overlay dark-light"></div>
+      <div class="hero-content">
+        <h2 class="hero-title-md">AUTUMN<br />COLLECTION</h2>
+        <a href="#" class="btn-outline-white text-decoration-none"><i class="fa-solid fa-bag-shopping"></i> Shop</a>
+      </div>
+    </div>
+
+    <!-- Ô 4 (Cột giữa - Hàng dưới) -->
+    <div class="hero-card">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'); background-position: right center;"></div>
+      <div class="hero-overlay olive-gradient"></div>
+      <div class="hero-content text-start w-100 ps-4">
+        <h2 class="hero-title-coral">BEST<br />BRAND<br />SHOW</h2>
+        <p class="hero-small-text">I am text block.<br />Click edit button</p>
+        <a href="#" class="btn-outline-coral text-decoration-none">Start now &nbsp;&gt;</a>
+      </div>
+    </div>
+
+    <!-- Ô 5 (Cột phải - Hàng dưới) -->
+    <div class="hero-card">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="hero-overlay dark-light"></div>
+      <div class="hero-content">
+        <h2 class="hero-title-md">NEW<br />COLLECTION</h2>
+        <span class="hero-sub-italic d-block">Of best shoes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nơi sẽ gắn các Section tiếp theo -->
+  <main id="mainContent">
+    <!-- ==========================================================
+         SECTION: NEW COLLECTION - WINTER 2018 (Lưới 8 sản phẩm)
+         ========================================================== -->
+    <section class="products-section py-5 my-3">
+      <div class="container">
+        
+        <!-- Tiêu đề Section -->
+        <div class="section-heading text-center mb-5">
+          <span class="section-subtitle d-block">New collection</span>
+          <h2 class="section-title mb-0">Winter 2018</h2>
+        </div>
+
+        <!-- Lưới 4 cột x 2 hàng (Sử dụng Bootstrap Grid) -->
+        <div class="row g-4">
+
+          <!-- SẢN PHẨM 1 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <!-- Ảnh mặc định -->
+                  <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80" alt="Some accessory" class="img-main w-100" />
+                  <!-- Ảnh thay thế khi di chuột vào -->
+                  <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80" alt="Some accessory hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Some accessory</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- SẢN PHẨM 2 (Có ô chọn màu nhỏ) -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume" class="img-main w-100" />
+                  <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Watch or perfume</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <!-- Ô màu nhỏ -->
+                <div class="product-swatches d-flex gap-1 my-2">
+                  <span class="swatch-item" style="background-color: #d2c1a8;"></span>
+                  <span class="swatch-item" style="background-color: #ffffff;"></span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- SẢN PHẨM 3 (Có ô chọn màu nhỏ) -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume" class="img-main w-100" />
+                  <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Watch or perfume</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <div class="product-swatches d-flex gap-1 my-2">
+                  <span class="swatch-item" style="background-color: #d2c1a8;"></span>
+                  <span class="swatch-item" style="background-color: #ffffff;"></span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- SẢN PHẨM 4 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <img src="https://images.unsplash.com/photo-1548169874-53e85f753f1e?auto=format&fit=crop&w=600&q=80" alt="Some accessory" class="img-main w-100" />
+                  <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80" alt="Some accessory hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Some accessory</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- SẢN PHẨM 5 (Hàng 2 - Nước hoa) -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" alt="Some accessory" class="img-main w-100" />
+                  <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" alt="Some accessory hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Some accessory</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- SẢN PHẨM 6 (Hàng 2 - Nhẫn) -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume" class="img-main w-100" />
+                  <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Watch or perfume</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <div class="product-swatches d-flex gap-1 my-2">
+                  <span class="swatch-item" style="background-color: #d2c1a8;"></span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- SẢN PHẨM 7 (Hàng 2 - Bông tai) -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume" class="img-main w-100" />
+                  <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=600&q=80" alt="Watch or perfume hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Watch or perfume</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <div class="product-swatches d-flex gap-1 my-2">
+                  <span class="swatch-item" style="background-color: #d2c1a8;"></span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- SẢN PHẨM 8 (Hàng 2 - Nước hoa hồng) -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <div class="product-thumb position-relative">
+                <span class="badge-new">New</span>
+                <a href="#" class="d-block">
+                  <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80" alt="Some accessory" class="img-main w-100" />
+                  <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Some accessory hover" class="img-hover w-100" />
+                </a>
+              </div>
+              <div class="product-info pt-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <span class="product-category d-block">Cosmetics</span>
+                    <h3 class="product-title mb-0"><a href="#">Some accessory</a></h3>
+                  </div>
+                  <span class="product-price">$36.50</span>
+                </div>
+                <p class="product-desc mb-0">Sleeveless knee-length chiffon dress. V-neckline with elastic under the bust lining.</p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================================
+         SECTION: LATEST NEWS (Blog 4 cột trên nền ảnh đường phố mờ)
+         ========================================================== -->
+    <section class="blog-section position-relative py-5">
+      <!-- Hình nền phố xá -->
+      <div class="blog-bg-overlay"></div>
+
+      <div class="container position-relative py-3" style="z-index: 2;">
+        
+        <!-- Tiêu đề Section -->
+        <div class="section-heading text-center mb-5">
+          <span class="section-subtitle d-block">Yes there is blog build-in</span>
+          <h2 class="section-title mb-0">Latest news</h2>
+        </div>
+
+        <!-- Lưới 4 cột bài viết (align-items-start giúp mỗi ô co giãn chiều cao tự nhiên theo nội dung) -->
+        <div class="row g-4 align-items-start">
+
+          <!-- BÀI VIẾT 1 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="blog-card bg-white p-3">
+              <a href="#" class="blog-thumb d-block mb-3">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="In ac fermentum massa amet" class="w-100 h-100 object-fit-cover" />
+              </a>
+              <h3 class="blog-title mb-2">
+                <a href="#">In ac fermentum massa amet</a>
+              </h3>
+              <p class="blog-excerpt mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie elit mi, a semper odio scelerisque et. In ac fermentum massa. <a href="#" class="read-more-link">Read more &gt;</a>
+              </p>
+              <div class="blog-meta d-flex align-items-center gap-3 pt-1">
+                <span><i class="fa-regular fa-calendar"></i> 26 Sep 2017, 12:56</span>
+                <a href="#"><i class="fa-solid fa-tag"></i> News</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- BÀI VIẾT 2 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="blog-card bg-white p-3">
+              <a href="#" class="blog-thumb d-block mb-3">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80" alt="In ac fermentum massa amet 12 1" class="w-100 h-100 object-fit-cover" />
+              </a>
+              <h3 class="blog-title mb-2">
+                <a href="#">In ac fermentum massa amet 12 1</a>
+              </h3>
+              <p class="blog-excerpt mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie elit mi, a semper odio scelerisque et. In ac fermentum massa. <a href="#" class="read-more-link">Read more &gt;</a>
+              </p>
+              <div class="blog-meta d-flex align-items-center gap-3 pt-1">
+                <span><i class="fa-regular fa-calendar"></i> 26 Sep 2017, 12:56</span>
+                <a href="#"><i class="fa-solid fa-tag"></i> News</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- BÀI VIẾT 3  -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="blog-card bg-white p-3">
+              <a href="#" class="blog-thumb d-block mb-3">
+                <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80" alt="Ipsum dolor sit amet" class="w-100 h-100 object-fit-cover" />
+              </a>
+              <h3 class="blog-title mb-2">
+                <a href="#">Ipsum dolor sit amet</a>
+              </h3>
+              <p class="blog-excerpt mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie elit mi, a semper odio scelerisque et. In ac fermentum massa.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie elit mi, a semper odio scelerisque et. In ac fermentum massa. <a href="#" class="read-more-link">Read more &gt;</a>
+              </p>
+              <div class="blog-meta d-flex align-items-center gap-3 pt-1">
+                <span><i class="fa-regular fa-calendar"></i> 26 Sep 2017, 12:56</span>
+                <a href="#"><i class="fa-solid fa-tag"></i> News</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- BÀI VIẾT 4 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="blog-card bg-white p-3">
+              <a href="#" class="blog-thumb d-block mb-3">
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80" alt="Ipsum dolor sit amet or et" class="w-100 h-100 object-fit-cover" />
+              </a>
+              <h3 class="blog-title mb-2">
+                <a href="#">Ipsum dolor sit amet or et</a>
+              </h3>
+              <p class="blog-excerpt mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie elit mi, a semper odio scelerisque et. In ac fermentum massa.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie elit mi, a semper odio scelerisque et. In ac fermentum massa. <a href="#" class="read-more-link">Read more &gt;</a>
+              </p>
+              <div class="blog-meta d-flex align-items-center gap-3 pt-1">
+                <span><i class="fa-regular fa-calendar"></i> 26 Sep 2017, 12:56</span>
+                <a href="#"><i class="fa-solid fa-tag"></i> News</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- Nút Check our blog căn giữa phía dưới -->
+        <div class="text-center mt-5">
+          <a href="#" class="btn-blog-check text-decoration-none">Check our blog &nbsp;&gt;</a>
+        </div>
+
+      </div>
+    </section>
+    <!-- ==========================================================
+         SECTION: SALE - UP TO 60% OFF (Lưới 8 sản phẩm ngang)
+         ========================================================== -->
+    <section class="sale-section py-5 my-2">
+      <div class="container">
+        
+        <!-- Tiêu đề Section -->
+        <div class="section-heading text-center mb-5">
+          <span class="section-subtitle d-block">Up to 60% off</span>
+          <h2 class="section-title mb-0">Sale</h2>
+        </div>
+
+        <!-- Lưới 4 cột x 2 hàng -->
+        <div class="row g-3">
+
+          <!-- Sale Item 1 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=200&q=80" alt="Printed Summer Dress" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Printed Summer Dress</h3>
+                <span class="sale-price">$11.50</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sale Item 2 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=200&q=80" alt="Printed Summer Dress" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Printed Summer Dress</h3>
+                <span class="sale-price">$30.50</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sale Item 3 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=200&q=80" alt="Printed Summer Dress" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Printed Summer Dress</h3>
+                <span class="sale-price">$60.50</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sale Item 4 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=200&q=80" alt="Printed Summer Dress" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Printed Summer Dress</h3>
+                <span class="sale-price">$30.50</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sale Item 5 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=200&q=80" alt="Printed Summer Dress" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Printed Summer Dress</h3>
+                <span class="sale-price">$16.50</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sale Item 6 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=200&q=80" alt="Leather bag" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Leather bag</h3>
+                <span class="sale-price">$230.50</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sale Item 7 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=200&q=80" alt="Leather bag" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Leather bag</h3>
+                <span class="sale-price">$30.50</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sale Item 8 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="#" class="sale-card d-flex align-items-center gap-3 text-decoration-none">
+              <div class="sale-thumb flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=200&q=80" alt="Leather bag" class="w-100 h-100 object-fit-cover" />
+              </div>
+              <div class="sale-info">
+                <h3 class="sale-title mb-1">Leather bag</h3>
+                <span class="sale-price">$130.50</span>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION: FOLLOW US (#INSTAGRAM) & WHAT PEOPLE SAY (2 Khung đôi)
+         ========================================================== -->
+    <section class="social-testimonial-section py-4 mb-5">
+      <div class="container">
+        <div class="row g-3">
+
+          <!-- CỘT BÊN TRÁI: Follow Us on #Instagram -->
+          <div class="col-12 col-lg-6">
+            <div class="split-box d-flex flex-column justify-content-center align-items-center text-center h-100">
+              <h2 class="split-title mb-1">Follow Us</h2>
+              <span class="split-subtitle d-block">on #Instagram</span>
+            </div>
+          </div>
+
+          <!-- CỘT BÊN PHẢI: What people say about our products -->
+          <div class="col-12 col-lg-6">
+            <div class="split-box d-flex flex-column justify-content-center text-center h-100" id="testimonialBox">
+              <div class="mb-3">
+                <h2 class="split-title mb-1">What people say</h2>
+                <span class="split-subtitle d-block">about our products</span>
+              </div>
+
+              <!-- Khung nhìn trượt ngang (ẩn phần tràn ra ngoài) -->
+              <div class="testimonial-viewport overflow-hidden">
+                <div class="testimonial-track" id="testimonialTrack">
+
+                  <!-- Slide 1 -->
+                  <div class="testimonial-slide">
+                    <p class="testimonial-text mx-auto mb-3">
+                      Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
+                    </p>
+                    <div class="testimonial-author d-inline-flex align-items-center gap-3 text-start">
+                      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="John Doe" class="author-avatar rounded-circle object-fit-cover" />
+                      <div>
+                        <div class="author-name">John Doe</div>
+                        <div class="author-role">Designer</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 2 -->
+                  <div class="testimonial-slide">
+                    <p class="testimonial-text mx-auto mb-3">
+                      Click edit button to change this text. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec velit neque, auctor sit amet.
+                    </p>
+                    <div class="testimonial-author d-inline-flex align-items-center gap-3 text-start">
+                      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="John Doe" class="author-avatar rounded-circle object-fit-cover" />
+                      <div>
+                        <div class="author-name">John Doe</div>
+                        <div class="author-role">Designer</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 3 -->
+                  <div class="testimonial-slide">
+                    <p class="testimonial-text mx-auto mb-3">
+                      Click edit button to change this text. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Pellentesque in ipsum id orci porta dapibus.
+                    </p>
+                    <div class="testimonial-author d-inline-flex align-items-center gap-3 text-start">
+                      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="John Doe" class="author-avatar rounded-circle object-fit-cover" />
+                      <div>
+                        <div class="author-name">John Doe</div>
+                        <div class="author-role">Designer</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- 3 dấu chấm tròn bằng div > span -->
+              <div class="testimonial-dots" id="testimonialDots">
+                <span class="dot-bullet active" data-index="0"></span>
+                <span class="dot-bullet" data-index="1"></span>
+                <span class="dot-bullet" data-index="2"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION: ONLY THE BEST BRANDS (35 thương hiệu trượt ngang 6 trang)
+         ========================================================== -->
+    <section class="brands-section py-5">
+      <div class="container">
+        
+        <!-- Tiêu đề kèm icon tên lửa -->
+        <div class="section-heading text-center mb-5">
+          <div class="brand-rocket-icon mb-2">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <span class="section-subtitle d-block">In our shop you will find</span>
+          <h2 class="section-title mb-0">Only the best brands</h2>
+        </div>
+
+        <!-- Khung Slider Thương hiệu -->
+        <div class="swiper brands-swiper position-relative px-4" id="brandsSliderBox">
+          
+          <!-- Khung nhìn trượt ngang -->
+          <div class="swiper-wrapper-viewport overflow-hidden">
+            <div class="swiper-wrapper" id="brandsTrack"></div>
+          </div>
+
+          <!-- Nút mũi tên trái < (Dùng thẻ div chuẩn Swiper) -->
+          <div class="swiper-button-prev" id="brandPrevBtn" role="button" aria-label="Previous slide">
+            <i class="fa-solid fa-chevron-left"></i>
+          </div>
+
+          <!-- Nút mũi tên phải > (Dùng thẻ div chuẩn Swiper) -->
+          <div class="swiper-button-next" id="brandNextBtn" role="button" aria-label="Next slide">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+
+          <!-- Dãy chấm tròn phân trang (div > span) -->
+          <div class="swiper-pagination testimonial-dots mt-4" id="brandsDots"></div>
+        </div>
+
+        <!-- Đoạn văn bản giới thiệu phía dưới -->
+        <div class="brands-intro-text text-center mx-auto mt-5 pt-2">
+          <p class="mb-0">
+            I am text block. Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo. I am text block. Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo. I am text block. Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION: NEWSLETTER & MẠNG XÃ HỘI (Pre-Footer)
+         ========================================================== -->
+    <section class="newsletter-social-section position-relative py-5">
+      <!-- Lớp nền đường phố mờ phía dưới -->
+      <div class="newsletter-bg-overlay"></div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center justify-content-between gy-4">
+          
+          <!-- Bên trái: Hộp nhập Email -->
+          <div class="col-12 col-md-6 col-lg-5">
+            <form class="newsletter-form" onsubmit="event.preventDefault();">
+              <div class="newsletter-input-group d-flex align-items-stretch bg-white">
+                <input type="email" class="form-control border-0 rounded-0 shadow-none" placeholder="Your email address" required />
+                <button type="submit" class="newsletter-submit-btn" aria-label="Subscribe">
+                  <i class="fa-regular fa-envelope"></i>
+                </button>
+              </div>
+              <p class="newsletter-note mt-2 mb-0">
+                You may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.
+              </p>
+            </form>
+          </div>
+
+          <!-- Bên phải: Dãy icon mạng xã hội -->
+          <div class="col-12 col-md-6 col-lg-5 d-flex justify-content-md-end">
+            <ul class="social-list footer-social-list list-unstyled d-flex align-items-center gap-4 mb-0">
+              <li><a href="#" class="social-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+              <li><a href="#" class="social-tw" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+              <li><a href="#" class="social-ig" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+              <li><a href="#" class="social-pi" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a></li>
+              <li><a href="#" class="social-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+              <li><a href="#" class="social-vi" aria-label="Vimeo"><i class="fa-brands fa-vimeo-v"></i></a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer position-relative">
+    <!-- Ảnh nền phố xá phủ trắng mờ liên mạch với phần Newsletter phía trên -->
+    <div class="footer-bg-overlay"></div>
+
+    <!-- Khối chính 4 cột -->
+    <div class="footer-main position-relative py-5" style="z-index: 2;">
+      <div class="container py-2">
+        <div class="row g-4">
+
+          <!-- Cột 1: Informations -->
+          <div class="col-12 col-sm-6 col-lg-3 footer-col">
+            <h4 class="footer-heading">Informations</h4>
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Delivery</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Secure payment</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Legal Notice</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> About us</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Terms and conditions of use</a></li>
+            </ul>
+          </div>
+
+          <!-- Cột 2: Account -->
+          <div class="col-12 col-sm-6 col-lg-3 footer-col">
+            <h4 class="footer-heading">Account</h4>
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Order history</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Guest tracking</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> My account</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Addresses</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Login</a></li>
+            </ul>
+          </div>
+
+          <!-- Cột 3: Links -->
+          <div class="col-12 col-sm-6 col-lg-3 footer-col">
+            <h4 class="footer-heading">Links</h4>
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Prices drop</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> New products</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Contact us</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Manufacturers</a></li>
+              <li><a href="#"><i class="fa-solid fa-angle-right"></i> Best sales</a></li>
+            </ul>
+          </div>
+
+          <!-- Cột 4: Contact us -->
+          <div class="col-12 col-sm-6 col-lg-3 footer-col">
+            <h4 class="footer-heading">Contact us</h4>
+            <div class="footer-contact">
+              <p class="company-name mb-2">Your company</p>
+              <ul class="contact-list list-unstyled mb-2">
+                <li><i class="fa-solid fa-location-dot"></i> <span>Your address</span></li>
+                <li><i class="fa-solid fa-phone"></i> <a href="tel:777777777">777 777 777</a></li>
+                <li><i class="fa-regular fa-envelope"></i> <a href="mailto:info@example.com">[email&nbsp;protected]</a></li>
+              </ul>
+              <p class="contact-note mb-0">
+                iqitcontactpage - module, you can put own text in configuration
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Dải đáy trang: Bên trái chữ Prestashop -->
+    <div class="footer-bottom position-relative py-3" style="z-index: 2;">
+      <div class="container d-flex justify-content-between align-items-center">
+        <span class="copyright-text">Prestashop</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nút Trở về đầu trang cố định góc phải dưới -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- Vendor JS (Offline) -->
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

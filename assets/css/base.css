@@ -1,0 +1,27 @@
+:root {
+  --color-text-main: #222222;
+  --color-text-muted: #777777;
+  --color-border: #eeeeee;
+  --color-coral: #d96b66;
+  --color-coral-hover: #c55853;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Open Sans', Arial, sans-serif;
+
+  --transition-fast: 0.25s ease;
+  --transition-slow: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ghi đè chiều rộng container mặc định của Bootstrap cho khớp với thiết kế gốc */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1240px;
+  }
+}

@@ -1,0 +1,460 @@
+/* ==========================================================
+   SECTION: LATEST NEWS (BLOG)
+   ========================================================== */
+.blog-section {
+  background-color: #f4f4f4;
+  overflow: hidden;
+}
+
+/* Lớp ảnh nền phố xá phủ trắng mờ phía sau 4 thẻ bài viết */
+.blog-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%);
+  opacity: 0.14;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Thẻ bài viết: Khi di chuột vào thì mờ đi chút xíu như yêu cầu */
+.blog-card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.blog-card:hover {
+  opacity: 0.8;
+}
+
+/* Khung ảnh đại diện bài viết */
+.blog-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #eeeeee;
+}
+
+.blog-thumb img {
+  transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-thumb img {
+  transform: scale(1.04);
+}
+
+/* Tiêu đề bài viết */
+.blog-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.blog-title a {
+  color: #222222;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.blog-title a:hover {
+  color: var(--color-coral);
+}
+
+/* Đoạn trích dẫn + Link Read more */
+.blog-excerpt {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #777777;
+}
+
+.read-more-link {
+  color: #444444;
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.read-more-link:hover {
+  color: var(--color-coral);
+}
+
+/* Dòng thông tin ngày tháng & chuyên mục dưới cùng */
+.blog-meta {
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  color: #999999;
+}
+
+.blog-meta i {
+  margin-right: 3px;
+  color: #aaaaaa;
+}
+
+.blog-meta a {
+  color: #999999;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.blog-meta a:hover {
+  color: var(--color-coral);
+}
+
+/* Nút "Check our blog >": Mặc định màu đỏ san hô, di chuột vào chuyển sang màu đen */
+.btn-blog-check {
+  display: inline-block;
+  background-color: var(--color-coral);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  padding: 11px 28px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-blog-check:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+/* ==========================================================
+   SECTION: SALE (UP TO 60% OFF)
+   ========================================================== */
+.sale-card {
+  padding: 6px;
+  border: 1px solid transparent;
+  background-color: #ffffff;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+/* Khi di chuyển trỏ chuột vào: hiện viền mảnh và nền xám nhẹ như ảnh mẫu */
+.sale-card:hover {
+  background-color: #fafafa;
+  border-color: #e6e6e6;
+}
+
+.sale-thumb {
+  width: 58px;
+  height: 76px;
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+
+.sale-thumb img {
+  transition: transform 0.4s ease;
+}
+
+.sale-card:hover .sale-thumb img {
+  transform: scale(1.05);
+}
+
+.sale-title {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #333333;
+  transition: color var(--transition-fast);
+}
+
+.sale-card:hover .sale-title {
+  color: var(--color-coral);
+}
+
+.sale-price {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--color-coral);
+}
+
+/* ==========================================================
+   SECTION: FOLLOW US (#INSTAGRAM) & WHAT PEOPLE SAY
+   ========================================================== */
+.split-box {
+  border: 1px solid #eeeeee;
+  background-color: #ffffff;
+  padding: 42px 32px;
+  min-height: 290px;
+}
+
+.split-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.split-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: #777777;
+}
+
+/* Đường ray trượt ngang từ phải sang trái */
+.testimonial-viewport {
+  width: 100%;
+}
+
+.testimonial-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.testimonial-slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.testimonial-text {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #666666;
+  max-width: 410px;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #eeeeee;
+}
+
+.author-name {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: #444444;
+  line-height: 1.3;
+}
+
+.author-role {
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  color: #888888;
+}
+
+/* 3 dấu chấm chuyển slide */
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.dot-bullet {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #cccccc;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.dot-bullet:hover {
+  background-color: #888888;
+}
+
+.dot-bullet.active {
+  background-color: #222222;
+}
+
+/* ==========================================================
+   SECTION: ONLY THE BEST BRANDS (35 Ô - 6 TRANG TRƯỢT)
+   ========================================================== */
+.brand-rocket-icon {
+  font-size: 28px;
+  color: #111111;
+}
+
+.swiper-wrapper-viewport {
+  width: 100%;
+}
+
+.brands-swiper .swiper-wrapper {
+  display: flex;
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Màn hình bình thường (Desktop): 6 cột x 2 hàng = 12 ô/trang (3 trang: 12, 12, 11) */
+.brand-page {
+  flex: 0 0 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  row-gap: 24px;
+  column-gap: 16px;
+  align-items: center;
+  padding: 15px 0;
+}
+
+/* Khi kéo nhỏ màn hình (< 992px): 3 cột x 2 hàng = 6 ô/trang (6 trang: 6, 6, 6, 6, 6, 5) */
+@media (max-width: 991.98px) {
+  .brand-page {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Từng ô logo thương hiệu */
+.brand-item-cell {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0.75;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  cursor: pointer;
+}
+
+.brand-item-cell:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Kiểu dáng chữ/khung mô phỏng logo */
+.brand-badge-style {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.15;
+  color: #222222;
+}
+.brand-badge-style.box-outline {
+  border: 1.5px solid #333333;
+  padding: 5px 10px;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+.brand-badge-style.box-dark {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 6px 9px;
+  font-size: 9px;
+}
+.brand-badge-style.circle-outline {
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid #333333;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Nút mũi tên < > chuẩn div.swiper-button-prev / next */
+.brands-swiper .swiper-button-prev,
+.brands-swiper .swiper-button-next {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #555555;
+  padding: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+  z-index: 5;
+}
+
+.brands-swiper .swiper-button-prev:hover,
+.brands-swiper .swiper-button-next:hover {
+  color: #111111;
+}
+
+.brands-swiper .swiper-button-prev { left: 0; }
+.brands-swiper .swiper-button-next { right: 0; }
+
+/* Trạng thái mờ và khóa cứng khi chạm đầu trang hoặc cuối trang */
+.brands-swiper .swiper-button-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Đoạn text giới thiệu phía dưới */
+.brands-intro-text {
+  max-width: 1060px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #666666;
+}
+
+@media (max-width: 991.98px) {
+  .brand-page {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================
+   SECTION: NEWSLETTER & MẠNG XÃ HỘI
+   ========================================================== */
+.newsletter-social-section {
+  border-top: 1px solid #f2f2f2;
+  overflow: hidden;
+}
+
+.newsletter-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: bottom center;
+  filter: grayscale(100%);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.newsletter-input-group {
+  border: 1px solid #e5e5e5;
+  height: 42px;
+}
+
+.newsletter-input-group input {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: #333333;
+  padding-left: 14px;
+}
+
+.newsletter-input-group input::placeholder {
+  color: #999999;
+}
+
+/* Nút chứa icon mail bên phải: Hover nền chuyển sang đen, icon vẫn giữ màu đỏ */
+.newsletter-submit-btn {
+  width: 44px;
+  background-color: transparent;
+  color: var(--color-coral);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.newsletter-submit-btn:hover {
+  background-color: #111111;
+  color: var(--color-coral);
+}
+
+.newsletter-note {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  color: #b5b5b5;
+  line-height: 1.4;
+}
+
+/* Chỉnh kích thước icon mạng xã hội bên phải to rõ như ảnh mẫu */
+.footer-social-list a {
+  font-size: 17px;
+  color: #777777;
+}

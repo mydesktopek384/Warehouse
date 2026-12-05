@@ -1,0 +1,770 @@
+/* ================= TẦNG 1: TOP BAR ================= */
+.top-bar {
+  height: 36px;
+  font-size: 12px;
+  background: #ffffff;
+  position: relative;
+  z-index: 1030;
+}
+
+/* Mạng xã hội: hover sáng màu đặc trưng từng hãng */
+.social-list a {
+  color: #333333;
+  font-size: 13px;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-block;
+}
+
+.social-list a:hover { transform: translateY(-1px); }
+.social-list a.social-fb:hover { color: #1877F2; }
+.social-list a.social-tw:hover { color: #1DA1F2; }
+.social-list a.social-ig:hover { color: #E4405F; }
+.social-list a.social-pi:hover { color: #BD081C; }
+.social-list a.social-yt:hover { color: #FF0000; }
+.social-list a.social-vi:hover { color: #1AB7EA; }
+
+/* Ngôn ngữ & Tiền tệ: hover mờ nhẹ chữ */
+.top-dropdown-btn {
+  color: #444444;
+  font-size: 12px;
+  transition: opacity var(--transition-fast);
+}
+
+.top-dropdown-btn:hover {
+  opacity: 0.65;
+  color: #444444;
+}
+
+.flag-icon {
+  width: 16px;
+  height: 11px;
+  object-fit: cover;
+}
+
+.arrow-icon {
+  font-size: 9px;
+  color: #888888;
+}
+
+.top-bar .dropdown-menu {
+  min-width: 130px;
+  font-size: 12px;
+  border-color: #e5e5e5;
+}
+
+.top-bar .dropdown-item:hover,
+.top-bar .dropdown-item.active {
+  background-color: #f8f8f8;
+  color: var(--color-coral);
+}
+
+/* ================= TẦNG 2: MAIN HEADER ================= */
+.main-header {
+  padding: 32px 0 24px;
+}
+
+.search-form {
+  border-bottom: 1px solid #dddddd;
+  width: 100%;
+  max-width: 210px;
+  transition: border-color var(--transition-fast);
+}
+
+.search-form:focus-within {
+  border-bottom-color: #222222;
+}
+
+.search-form input {
+  width: 100%;
+  outline: none;
+  font-size: 12px;
+  color: #333333;
+}
+
+.search-form input::placeholder {
+  color: #999999;
+}
+
+.search-form button:hover {
+  opacity: 0.6;
+}
+
+/* Logo ở giữa */
+.logo-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  letter-spacing: 8px;
+  color: #111111;
+  line-height: 1.1;
+  margin-right: -8px;
+}
+
+.logo-subtitle {
+  font-size: 8.5px;
+  letter-spacing: 2.2px;
+  color: #999999;
+  margin-top: 6px;
+  position: relative;
+  padding: 0 24px;
+}
+
+.logo-subtitle::before,
+.logo-subtitle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 35px;
+  height: 1px;
+  background-color: #e5e5e5;
+}
+
+.logo-subtitle::before { right: 100%; }
+.logo-subtitle::after { left: 100%; }
+
+/* Sign in, Wishlist, Cart: hover mờ nhẹ */
+.action-item {
+  color: #444444;
+  font-size: 11.5px;
+  transition: opacity var(--transition-fast);
+}
+
+.action-item:hover {
+  opacity: 0.6;
+  color: #444444;
+}
+
+.action-item i {
+  font-size: 20px;
+  color: #222222;
+}
+
+.action-item i.cart-icon {
+  color: var(--color-coral);
+}
+
+/* Cart Hover Dropdown */
+.cart-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 260px;
+  font-size: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all var(--transition-fast);
+  z-index: 1020;
+}
+
+.cart-wrapper:hover .cart-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ================= TẦNG 3: NAVIGATION BAR & MEGA MENU ================= */
+.main-nav {
+  background-color: #ffffff;
+  z-index: 1025;
+}
+
+/* Khi cuộn chuột qua Header: Thanh menu cố định trên cùng */
+.main-nav.sticky {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  animation: slideDownNav 0.3s ease forwards;
+}
+
+/* Đường kẻ ngang mảnh bên dưới thanh menu khi chạy theo (khớp ảnh mẫu) */
+.main-nav.sticky .container {
+  border-bottom: 1px solid #dddddd;
+}
+
+/* Ẩn nhãn "Must have" khi thanh menu chạy theo để tránh bị cắt sát mép trên */
+.main-nav.sticky .nav-badge {
+  display: none;
+}
+
+/* Icon túi xách nhỏ góc phải hiện ra khi chạy theo */
+.nav-sticky-cart {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #111111;
+  font-size: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-sticky-cart:hover {
+  color: var(--color-coral);
+}
+
+.main-nav.sticky .nav-sticky-cart,
+body.mega-open .nav-sticky-cart {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes slideDownNav {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.nav-list {
+  gap: 4px;
+}
+
+/* Ô chữ menu: khi di chuột vào sẽ phủ nền xám nhạt và chữ mờ đi chút xíu như ảnh */
+.nav-link-item {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #333333;
+  padding: 18px 18px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-item:hover > .nav-link-item {
+  background-color: #efefef;
+  color: #888888;
+}
+
+/* Icon giỏ hàng nhỏ bên phải thanh menu */
+.nav-sticky-cart {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #222222;
+  font-size: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast);
+}
+
+.main-nav.sticky .nav-sticky-cart,
+body.mega-open .nav-sticky-cart {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Badge "Must have" trên mục FASHION */
+.nav-badge {
+  position: absolute;
+  bottom: calc(100% - 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #9e9e9e;
+  color: #ffffff;
+  font-size: 9.5px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  line-height: 1.2;
+  z-index: 2;
+}
+
+.nav-badge::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: #9e9e9e transparent transparent transparent;
+}
+
+/* Bảng Mega Menu 4 cột toàn chiều rộng */
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 36px 0 46px;
+  border-top: 1px solid #eeeeee;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  z-index: 1030;
+}
+
+.nav-item.has-mega:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Nội dung từng cột trong Mega Menu */
+.mega-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #222222;
+  margin-bottom: 48px;
+}
+
+.mega-banner {
+  height: 76px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.mega-banner img {
+  transition: transform 0.5s ease;
+}
+
+.mega-banner:hover img {
+  transform: scale(1.05);
+}
+
+/* Danh sách dòng bên dưới ảnh */
+.mega-links > li {
+  padding: 4px 0;
+}
+
+.mega-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: #444444;
+  text-decoration: none;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mega-links a i.fa-angle-right {
+  font-size: 9px;
+  color: #666666;
+}
+
+.mega-links a .sub-arrow {
+  font-size: 10px;
+  color: #bbbbbb;
+  margin-left: 2px;
+}
+
+.mega-links > li:hover > a {
+  color: var(--color-coral);
+  transform: translateX(3px);
+}
+
+/* Bảng con cấp 2 (bật sang bên phải khi di chuột vào Tops / Dresses) */
+.mega-submenu {
+  position: absolute;
+  top: -10px;
+  left: 88px;
+  min-width: 175px;
+  padding: 12px 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  border: 1px solid #f0f0f0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  z-index: 1040;
+}
+
+.has-submenu:hover > .mega-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.mega-submenu li {
+  padding: 5px 0;
+}
+
+.mega-submenu a:hover {
+  color: var(--color-coral);
+  transform: translateX(3px);
+}
+
+/* Lớp phủ nền tối mờ phía dưới trang khi mở Mega Menu */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+  z-index: 1020;
+  pointer-events: none;
+}
+
+body.mega-open .nav-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 1. Khung ảnh Placeholder xám (596x70, 283x140, 1130x70...) - Thay bằng <img> khi có ảnh thật */
+.banner-box {
+  background-color: #d6d6d6;
+  color: #888888;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  user-select: none;
+}
+
+/* 2. Nhãn nhỏ (Great, Top) trong mục SPORT */
+.badge-tag {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 2px 6px;
+}
+.badge-grey { background-color: #9e9e9e; }
+.badge-blue { background-color: #2b90f7; }
+
+/* 3. Logo thương hiệu giả lập trong SPORT, SHOP, COLOR */
+.brand-logo-box {
+  width: 60px;
+  height: 60px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1.1;
+}
+.brand-logo-box small { font-size: 6px; letter-spacing: 0.5px; }
+.brand-logo-box.dark-box {
+  border-radius: 0;
+  background: #111111;
+  color: #ffffff;
+  font-size: 9px;
+  text-align: center;
+}
+.brand-text-logo {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.1;
+  color: #222222;
+}
+
+/* 4. Dải link ngang phía dưới trong menu SHOP */
+.mega-bottom-links {
+  background-color: #f5f5f5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.mega-bottom-links a {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  color: #555555;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.mega-bottom-links a:hover {
+  color: var(--color-coral);
+}
+
+/* 5. Menu TABBED (Cột tab dọc bên trái + Sản phẩm nhỏ + Ảnh nền mờ bên phải) */
+.mega-tabbed {
+  padding: 0 !important;
+}
+.tabbed-sidebar {
+  background-color: #f8f8f8;
+  min-height: 360px;
+}
+.tab-trigger {
+  padding: 14px 20px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: #777777;
+  cursor: pointer;
+  border-bottom: 1px solid #eeeeee;
+  transition: background-color 0.2s, color 0.2s;
+}
+.tab-trigger:hover,
+.tab-trigger.active {
+  background-color: #ffffff;
+  color: #222222;
+}
+.tab-pane-content {
+  display: none;
+  min-height: 360px;
+}
+.tab-pane-content.active {
+  display: block;
+}
+.mini-product img {
+  width: 48px;
+  height: 62px;
+  object-fit: cover;
+}
+.mini-prod-title {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: #333333;
+  text-decoration: none;
+}
+.mini-prod-title:hover { color: var(--color-coral); }
+.mini-prod-price {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--color-coral);
+}
+.tabbed-bg-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 35%);
+  mask-image: linear-gradient(to right, transparent 0%, black 35%);
+  z-index: 1;
+}
+
+/* 6. Menu SIMPLE (Dropdown 1 cột nhỏ gọn nằm ngay dưới chữ SIMPLE) */
+.simple-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 240px;
+  padding: 28px 24px 36px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  z-index: 1030;
+}
+.nav-item.has-simple:hover .simple-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 7. Menu COLOR (Nền xanh dương #2b90f7 + Chữ trắng) */
+.nav-color-item:hover > .nav-link-item {
+  background-color: #2b90f7 !important;
+  color: #ffffff !important;
+}
+.mega-blue-theme {
+  background-color: #2b90f7 !important;
+  border-top: none !important;
+  color: #ffffff;
+}
+.mega-blue-theme .mega-title,
+.mega-blue-theme .mega-links > li > a,
+.mega-blue-theme .mega-links > li > a i {
+  color: #ffffff;
+}
+.mega-blue-theme .mega-links > li:hover > a {
+  color: #e0f0ff;
+}
+/* Submenu cấp 2 bên trong COLOR giữ nền trắng chữ tối để dễ đọc */
+.mega-blue-theme .mega-submenu a {
+  color: #444444 !important;
+}
+.mega-blue-theme .mega-submenu a:hover {
+  color: #2b90f7 !important;
+}
+.mega-bottom-links.blue-strip {
+  background-color: #1d7ce0;
+}
+.mega-bottom-links.blue-strip a,
+.mega-bottom-links.blue-strip a i {
+  color: #ffffff;
+}
+
+/* ================= HERO BENTO GRID (5 Ô) ================= */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 260px 260px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.hero-left { grid-row: 1 / 3; }
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition-slow);
+  z-index: 1;
+}
+
+.hero-card:hover .hero-bg { transform: scale(1.06); }
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  transition: background var(--transition-fast);
+  z-index: 2;
+}
+
+.hero-overlay.dark-light { background: rgba(0, 0, 0, 0.32); }
+.hero-overlay.olive-gradient {
+  background: linear-gradient(90deg, #1b3838 0%, #1b3838 52%, rgba(27, 56, 56, 0.15) 100%);
+}
+
+.hero-card:hover .hero-overlay { background: rgba(0, 0, 0, 0.14); }
+.hero-card:hover .hero-overlay.olive-gradient {
+  background: linear-gradient(90deg, #1b3838 0%, #1b3838 52%, rgba(27, 56, 56, 0.05) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 24px;
+  max-width: 90%;
+}
+
+.hero-year {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.hero-title-lg {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.hero-desc {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-sub-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.hero-title-md {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.hero-title-coral {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-coral);
+  margin-bottom: 12px;
+}
+
+.hero-small-text {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #dddddd;
+  margin-bottom: 16px;
+}
+
+.btn-coral {
+  display: inline-block;
+  background-color: var(--color-coral);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  padding: 11px 26px;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-coral:hover {
+  background-color: var(--color-coral-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  padding: 7px 18px;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline-white:hover {
+  background: #ffffff;
+  color: #222222;
+}
+
+.btn-outline-coral {
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--color-coral);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  padding: 6px 16px;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline-coral:hover {
+  border-color: var(--color-coral);
+  background: var(--color-coral);
+  color: #ffffff;
+}
+
+@media (max-width: 991.98px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 380px 240px 240px;
+  }
+  .hero-left {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+  }
+  .nav-list { gap: 16px; }
+}
